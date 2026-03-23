@@ -1,0 +1,261 @@
+/* Additional responsive styles for specific components */
+@media (max-width: 768px) {
+    .material-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .material-card {
+        margin-bottom: 20px;
+    }
+    
+    .test-container {
+        margin: 10px;
+        border-radius: 12px;
+    }
+    
+    .question-palette {
+        display: none; /* Hide on mobile, use different navigation */
+    }
+    
+    .options-container .option {
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .filter-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .filter-group {
+        width: 100%;
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .weak-subjects-alert .subject-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .score-bar {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .test-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .question-navigation {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .question-navigation button {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+        padding: 15px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: #e0e0e0;
+        --light-gray: #2d2d2d;
+        --border-color: #404040;
+    }
+    
+    body.dark-mode .neetjee-dashboard,
+    body.dark-mode .test-container,
+    body.dark-mode .material-card {
+        background: #1a1a1a;
+        color: #e0e0e0;
+    }
+    
+    body.dark-mode .stat-card,
+    body.dark-mode .neetjee-table {
+        background: #2d2d2d;
+        color: #e0e0e0;
+    }
+    
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+        background: #3d3d3d;
+        color: #e0e0e0;
+        border-color: #505050;
+    }
+}
+
+/* Print styles for study material */
+@media print {
+    .material-filters,
+    .download-link,
+    .read-more,
+    .modal {
+        display: none !important;
+    }
+    
+    .material-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+    }
+    
+    .material-content {
+        padding: 0;
+    }
+}
+
+/* Loading animations */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-gray);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Tooltips */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: none;
+    z-index: 1000;
+}
+
+[data-tooltip]:hover:before {
+    display: block;
+}
+
+/* Progress bars */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--light-gray);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+/* Toast notifications */
+.neetjee-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.neetjee-toast.success {
+    border-left: 4px solid var(--success-color);
+}
+
+.neetjee-toast.error {
+    border-left: 4px solid var(--error-color);
+}
+
+.neetjee-toast.warning {
+    border-left: 4px solid var(--warning-color);
+}
+
+.neetjee-toast.info {
+    border-left: 4px solid var(--primary-color);
+}
